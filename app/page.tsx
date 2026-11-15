@@ -6,6 +6,7 @@ import TechStackGrid from "@/components/TechStackGrid";
 import AnimatedHeroText from "@/components/AnimatedHeroText";
 import { ThemeToggle } from "@/components/CurtainThemeToggle";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import CertificationsSection from "@/components/CertificationsSection";
 import ContactFooter from "@/components/ContactFooter";
 import AboutSection from "@/components/AboutSection";
 import NavBar from "@/components/NavBar";
@@ -127,6 +128,7 @@ export default function Home() {
 
       <div className="px-4 md:px-8 relative z-10">
         <ExperienceTimeline />
+        <CertificationsSection />
         <ContactSection />
       </div>
 
