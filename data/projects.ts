@@ -20,6 +20,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "projecthub",
+    title: "ProjectHub",
+    description:
+      "Trucksoft ran its fuel-tanker operations from one shared Google Sheet that had become hard to trust, search, or hold anyone accountable with. I built its replacement: an installable PWA where everyone from operations staff to the Managing Director tracks tasks, runs stand-ups, and flags blockers, with progress computed from the work itself. Permissions are enforced in Postgres with row-level security, and push notifications run on a Cloudflare Worker with no third-party service. Live and rolling out department by department.",
+    image: {
+      src: "/projects/projecthub.png",
+      alt: "ProjectHub overview dashboard showing on-time completion by department",
+      fit: "cover",
+      position: "left",
+    },
+    tags: ["React", "TypeScript", "Supabase", "Cloudflare Workers", "PWA"],
+    locked: true,
+    layout: "wide",
+    status: "shipped",
+  },
+  {
     id: "company-tickets",
     title: "Company Tickets",
     description:
