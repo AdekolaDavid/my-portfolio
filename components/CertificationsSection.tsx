@@ -2,10 +2,37 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState, useCallback, useEffect } from "react";
+import { createPortal } from "react-dom";
 
-const certifications = [
+type Certification = {
+  badge: string;
+  title: string;
+  certNo?: string;
+  date: string;
+  issuer: string;
+  description: string;
+  image: string;
+  pdf: string;
+  downloadName: string;
+  /** Spans the full row above the three-level Teltonika set. */
+  featured?: boolean;
+};
+
+const certifications: Certification[] = [
   {
-    level: 1,
+    badge: "Diploma",
+    title: "Professional Diploma in Information Technology – Honors",
+    date: "Aug 2026",
+    issuer: "NIIT",
+    description:
+      "Software Engineering: Full Stack Developer. Two years of study at the NIIT Surulere Center, Nigeria.",
+    image: "/certificates/niit-diploma.jpg",
+    pdf: "/certificates/niit-diploma.pdf",
+    downloadName: "Adekola-David-NIIT-Professional-Diploma.pdf",
+    featured: true,
+  },
+  {
+    badge: "Level 1",
     title: "Core Certified",
     certNo: "C693",
     date: "Sept 2026",
@@ -14,9 +41,10 @@ const certifications = [
       "Fundamentals of telematics hardware — GNSS, GSM, accelerometer, Bluetooth, device pinout, mounting, and memory architecture.",
     image: "/certificates/core-certified.png",
     pdf: "/certificates/core-certified.pdf",
+    downloadName: "Adekola-David-Teltonika-Core-Certified.pdf",
   },
   {
-    level: 2,
+    badge: "Level 2",
     title: "Intermediate Certified",
     certNo: "I874",
     date: "Oct 2026",
@@ -25,9 +53,10 @@ const certifications = [
       "Device communication and data — Codec protocols, data acquisition, SMS configuration, I/O elements, serial interface, 1-wire, OBD, and CAN bus.",
     image: "/certificates/intermediate-certified.png",
     pdf: "/certificates/intermediate-certified.pdf",
+    downloadName: "Adekola-David-Teltonika-Intermediate-Certified.pdf",
   },
   {
-    level: 3,
+    badge: "Level 3",
     title: "Advanced Certified",
     certNo: "A872",
     date: "Oct 2026",
@@ -36,6 +65,7 @@ const certifications = [
       "Advanced configuration and diagnostics — log filters, FotaWeb, feature validation, troubleshooting, terminal log reading, manual CAN, tachograph, and CDP procedures.",
     image: "/certificates/advanced-certified.png",
     pdf: "/certificates/advanced-certified.pdf",
+    downloadName: "Adekola-David-Teltonika-Advanced-Certified.pdf",
   },
 ];
 
@@ -47,8 +77,6 @@ const itemVariants = {
     transition: { duration: 0.4, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] as const },
   }),
 };
-
-type Certification = (typeof certifications)[number];
 
 function CertModal({
   cert,
@@ -75,7 +103,7 @@ function CertModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
       onClick={onClose}
     >
       <motion.div
@@ -90,7 +118,7 @@ function CertModal({
         <div className="flex items-center justify-between px-5 py-3 border-b-2 border-black dark:border-white/15 bg-black/5 dark:bg-white/5">
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 border border-blue-500/30 uppercase">
-              Level {cert.level}
+              {cert.badge}
             </span>
             <span className="text-sm font-black text-black dark:text-white font-[family-name:var(--font-space)]">
               {cert.title}
@@ -110,7 +138,7 @@ function CertModal({
           <div className="relative w-full aspect-[210/297] bg-slate-100 dark:bg-slate-900 border border-black/10 dark:border-white/10">
             <Image
               src={cert.image}
-              alt={`${cert.title} — Teltonika Telematics Certificate`}
+              alt={`${cert.title} — ${cert.issuer} certificate`}
               fill
               className="object-contain"
               sizes="(max-width: 512px) 100vw, 512px"
@@ -122,11 +150,12 @@ function CertModal({
         {/* Footer with download */}
         <div className="px-5 py-3 border-t-2 border-black dark:border-white/15 bg-black/5 dark:bg-white/5 flex items-center justify-between">
           <span className="text-xs font-bold font-[family-name:var(--font-mono)] text-slate-500 dark:text-slate-400 tracking-widest uppercase">
-            Cert {cert.certNo} · {cert.date}
+            {cert.certNo && `Cert ${cert.certNo} · `}
+            {cert.date}
           </span>
           <a
             href={cert.pdf}
-            download={`Adekola-David-Teltonika-${cert.title.replace(/\s+/g, "-")}.pdf`}
+            download={cert.downloadName}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold font-[family-name:var(--font-mono)] uppercase tracking-wider bg-blue-600 text-white border-2 border-black dark:border-blue-400 shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#2563eb] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#2563eb] active:translate-y-0 active:shadow-[2px_2px_0px_#000] transition-all"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -167,7 +196,7 @@ export default function CertificationsSection() {
           transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] as const }}
           className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-sans max-w-2xl mb-12"
         >
-          Beyond writing code, I work hands-on with fleet telematics — configuring tracking devices,
+          I hold an Honors diploma in full stack development from NIIT. Beyond writing code, I work hands-on with fleet telematics — configuring tracking devices,
           reading CAN bus data, and managing device fleets at scale. Certified across all three levels
           of the Teltonika Telematics program.
         </motion.p>
@@ -176,14 +205,14 @@ export default function CertificationsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {certifications.map((cert, index) => (
             <motion.button
-              key={cert.certNo}
+              key={cert.pdf}
               custom={index}
               variants={itemVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-60px" }}
               onClick={() => setSelectedCert(cert)}
-              className="group relative bg-white dark:bg-[#0a0a0a] border-2 border-black dark:border-white/15 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#2563eb] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#000] dark:hover:shadow-[6px_6px_0px_#2563eb] flex flex-col text-left cursor-pointer"
+              className={`${cert.featured ? "md:col-span-3 " : ""}group relative bg-white dark:bg-[#0a0a0a] border-2 border-black dark:border-white/15 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#2563eb] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#000] dark:hover:shadow-[6px_6px_0px_#2563eb] flex flex-col text-left cursor-pointer`}
             >
               {/* Subtle cert background on hover */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0">
@@ -200,7 +229,7 @@ export default function CertificationsSection() {
                 {/* Level badge */}
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 border border-blue-500/30 uppercase">
-                    Level {cert.level}
+                    {cert.badge}
                   </span>
                   <span className="text-xs font-[family-name:var(--font-mono)] text-slate-500 dark:text-slate-400 tracking-wider">
                     {cert.certNo}
@@ -235,12 +264,16 @@ export default function CertificationsSection() {
         </div>
       </div>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedCert && (
-          <CertModal cert={selectedCert} onClose={handleClose} />
+      {/* Modal: rendered on <body> so the sticky nav can't cover its header */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedCert && (
+              <CertModal key={selectedCert.pdf} cert={selectedCert} onClose={handleClose} />
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }
