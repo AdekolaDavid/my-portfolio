@@ -48,7 +48,7 @@ export default function ProjectCard({
                 : project.image.position === "left"
                 ? "object-left"
                 : "object-center"
-            } grayscale group-hover:grayscale-0 transition-[filter] duration-500`}
+            } transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
           />
           {/* Index label */}
           <div

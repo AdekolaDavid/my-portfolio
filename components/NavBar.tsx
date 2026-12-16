@@ -5,8 +5,8 @@ import { ThemeToggle } from "./CurtainThemeToggle";
 
 const navLinks = [
   { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
