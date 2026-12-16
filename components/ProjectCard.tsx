@@ -54,7 +54,7 @@ export default function ProjectCard({
           <div
             className={`absolute top-4 ${
               isEven ? "left-4" : "right-4"
-            } font-[family-name:var(--font-mono)] text-[11px] font-black text-white bg-black/60 dark:bg-blue-600/80 backdrop-blur-sm px-2.5 py-1 tracking-widest`}
+            } font-[family-name:var(--font-mono)] text-xs font-black text-white bg-black/60 dark:bg-blue-600/80 backdrop-blur-sm px-2.5 py-1 tracking-widest`}
           >
             {String(index + 1).padStart(2, "0")}
           </div>
@@ -70,13 +70,13 @@ export default function ProjectCard({
               </h3>
               <div className="flex gap-2 shrink-0">
                 {project.status === "in-progress" && (
-                  <span className="inline-flex items-center gap-1.5 border border-blue-500/40 px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-[10px] font-black uppercase tracking-widest">
+                  <span className="inline-flex items-center gap-1.5 border border-blue-500/40 px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-black uppercase tracking-widest">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
                     In Progress
                   </span>
                 )}
                 {project.locked && (
-                  <span className="border border-amber-500/40 px-2.5 py-1 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 text-[10px] font-black uppercase tracking-widest">
+                  <span className="border border-amber-500/40 px-2.5 py-1 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 text-xs font-black uppercase tracking-widest">
                     🔒 Internal
                   </span>
                 )}
@@ -93,7 +93,7 @@ export default function ProjectCard({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-black/15 dark:border-white/15 px-2.5 py-1 text-[11px] font-bold bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 uppercase tracking-wide"
+                  className="border border-black/15 dark:border-white/15 px-2.5 py-1 text-xs font-bold bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 uppercase tracking-wide"
                 >
                   {tag}
                 </span>

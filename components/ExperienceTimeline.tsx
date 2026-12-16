@@ -82,7 +82,7 @@ export default function ExperienceTimeline() {
                       {exp.company}
                     </p>
                   </div>
-                  <span className="text-[11px] font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 border border-blue-500/30 uppercase shrink-0">
+                  <span className="text-xs font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 border border-blue-500/30 uppercase shrink-0">
                     {exp.date}
                   </span>
                 </div>

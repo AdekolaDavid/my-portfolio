@@ -76,23 +76,23 @@ export default function AnimatedHeroText() {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Static sentence for screen readers / SEO — the animation below is aria-hidden */}
-      <p className="sr-only">
-        Bridging Operations, Systems, Workflows, Strategy, and Data Logic &amp; Design.
-      </p>
+      <h1 className="sr-only">
+        Adekola David, Full Stack Developer: bridging operations, systems, workflows, strategy and data logic with design.
+      </h1>
 
       {/* Top Static Text */}
-      <h1
+      <div
         aria-hidden="true"
         className="text-[3rem] xl:text-[4.5rem] font-[family-name:var(--font-space)] font-bold tracking-tighter text-slate-900 dark:text-white leading-[0.85] transition-colors duration-500"
       >
         Bridging
-      </h1>
+      </div>
 
       {/* Middle Animated Text Container */}
       <div className="flex items-center gap-3">
-        <h1
+        <div
           aria-hidden="true"
-          className="text-[3rem] xl:text-[4.5rem] font-[family-name:var(--font-playfair)] italic tracking-tight text-cyan-500 dark:text-cyan-400 leading-[0.9] transition-colors duration-500 relative flex w-full items-start overflow-hidden h-[3.5rem] xl:h-[5rem] mt-1"
+          className="text-[3rem] xl:text-[4.5rem] font-[family-name:var(--font-playfair)] italic tracking-tight text-cyan-700 dark:text-cyan-400 leading-[1.1] transition-colors duration-500 relative flex w-full items-start overflow-hidden h-[3.75rem] xl:h-[5.5rem] mt-1"
         >
           {titles.map((title, index) =>
             prefersReducedMotion ? (
@@ -110,7 +110,7 @@ export default function AnimatedHeroText() {
               <motion.span
                 key={index}
                 className="absolute font-semibold"
-                initial={{ opacity: 0, y: "-100px" }}
+                initial={false}
                 transition={{ type: "spring", stiffness: 50 }}
                 animate={
                   titleNumber === index
@@ -122,7 +122,7 @@ export default function AnimatedHeroText() {
               </motion.span>
             )
           )}
-        </h1>
+        </div>
 
         {/* Explicit pause/play control — covers keyboard & touch users hover can't reach */}
         <button
@@ -130,19 +130,19 @@ export default function AnimatedHeroText() {
           onClick={() => setUserPaused((prev) => !prev)}
           aria-pressed={isPaused}
           aria-label={isPaused ? "Play title animation" : "Pause title animation"}
-          className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-cyan-500 hover:border-cyan-500 transition-colors duration-200"
+          className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-cyan-700 hover:border-cyan-700 dark:hover:text-cyan-400 dark:hover:border-cyan-400 transition-colors duration-200"
         >
           {isPaused ? <PlayIcon /> : <PauseIcon />}
         </button>
       </div>
 
       {/* Bottom Static Text */}
-      <h1
+      <div
         aria-hidden="true"
         className="text-[3rem] xl:text-[4.5rem] font-[family-name:var(--font-space)] font-bold tracking-tighter text-transparent [-webkit-text-stroke:1px_black] dark:[-webkit-text-stroke:1px_white] xl:[-webkit-text-stroke:2px_black] dark:xl:[-webkit-text-stroke:2px_white] leading-[0.9] mt-2 transition-colors duration-500"
       >
         &amp; Design.
-      </h1>
+      </div>
     </div>
   );
 }

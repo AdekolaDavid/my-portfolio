@@ -20,7 +20,7 @@ export default function AboutSection() {
           <div className="w-full h-full relative bg-black">
             <Image
               src="/about-photo.jpg" 
-              alt="David — Developer"
+              alt="Portrait of Adekola David"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover filter grayscale contrast-125 opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-[opacity,filter] duration-500"

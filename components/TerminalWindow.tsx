@@ -16,7 +16,7 @@ const tabs: Tab[] = [
       { content: <>&nbsp;&nbsp;role: <span className="text-green-600 dark:text-green-400">&quot;Full Stack Developer&quot;</span>,</> },
       { content: <>&nbsp;&nbsp;based_in: <span className="text-green-600 dark:text-green-400">&quot;Lagos, NGA&quot;</span>,</> },
       { content: <>&nbsp;&nbsp;focus: [<span className="text-green-600 dark:text-green-400">&quot;Next.js&quot;</span>, <span className="text-green-600 dark:text-green-400">&quot;React&quot;</span>, <span className="text-green-600 dark:text-green-400">&quot;Flutter&quot;</span>],</> },
-      { content: <>&nbsp;&nbsp;<span className="text-slate-400 dark:text-slate-600">// bridges operations thinking with clean code</span></> },
+      { content: <>&nbsp;&nbsp;<span className="text-slate-500 dark:text-slate-400">// bridges operations thinking with clean code</span></> },
       { content: <>{"}"}</> },
     ],
   },
@@ -27,7 +27,7 @@ const tabs: Tab[] = [
       { content: <><span className="text-blue-600 dark:text-blue-400">echo</span> <span className="text-green-600 dark:text-green-400">&quot;Currently: open to full-time roles&quot;</span></> },
       { content: <><span className="text-blue-600 dark:text-blue-400">echo</span> <span className="text-green-600 dark:text-green-400">&quot;Shipping: internal tools that handle real load&quot;</span></> },
       { content: <><span className="text-blue-600 dark:text-blue-400">echo</span> <span className="text-green-600 dark:text-green-400">&quot;Learning: whatever breaks in production next&quot;</span></> },
-      { content: <><span className="text-slate-400 dark:text-slate-600"># status: online</span></> },
+      { content: <><span className="text-slate-500 dark:text-slate-400"># status: online</span></> },
     ],
   },
   {
@@ -68,7 +68,7 @@ export default function TerminalWindow() {
               role="tab"
               aria-selected={activeTab === index}
               onClick={() => setActiveTab(index)}
-              className={`px-4 py-2 font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-widest whitespace-nowrap border-r-2 border-black dark:border-white/30 transition-colors ${
+              className={`px-4 py-2 font-[family-name:var(--font-mono)] text-xs font-bold uppercase tracking-widest whitespace-nowrap border-r-2 border-black dark:border-white/30 transition-colors ${
                 activeTab === index
                   ? "bg-blue-100 dark:bg-blue-900/30 text-black dark:text-blue-400"
                   : "text-slate-500 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"

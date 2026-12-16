@@ -89,7 +89,7 @@ function CertModal({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3 border-b-2 border-black dark:border-white/15 bg-black/5 dark:bg-white/5">
           <div className="flex items-center gap-3">
-            <span className="text-[11px] font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 border border-blue-500/30 uppercase">
+            <span className="text-xs font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 border border-blue-500/30 uppercase">
               Level {cert.level}
             </span>
             <span className="text-sm font-black text-black dark:text-white font-[family-name:var(--font-space)]">
@@ -121,12 +121,12 @@ function CertModal({
 
         {/* Footer with download */}
         <div className="px-5 py-3 border-t-2 border-black dark:border-white/15 bg-black/5 dark:bg-white/5 flex items-center justify-between">
-          <span className="text-[10px] font-bold font-[family-name:var(--font-mono)] text-slate-400 dark:text-slate-500 tracking-widest uppercase">
+          <span className="text-xs font-bold font-[family-name:var(--font-mono)] text-slate-500 dark:text-slate-400 tracking-widest uppercase">
             Cert {cert.certNo} · {cert.date}
           </span>
           <a
             href={cert.pdf}
-            download={`David-Adekola-Teltonika-${cert.title.replace(/\s+/g, "-")}.pdf`}
+            download={`Adekola-David-Teltonika-${cert.title.replace(/\s+/g, "-")}.pdf`}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold font-[family-name:var(--font-mono)] uppercase tracking-wider bg-blue-600 text-white border-2 border-black dark:border-blue-400 shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#2563eb] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#2563eb] active:translate-y-0 active:shadow-[2px_2px_0px_#000] transition-all"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -199,10 +199,10 @@ export default function CertificationsSection() {
               <div className="relative z-10 flex flex-col flex-1">
                 {/* Level badge */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 border border-blue-500/30 uppercase">
+                  <span className="text-xs font-bold font-[family-name:var(--font-mono)] tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 border border-blue-500/30 uppercase">
                     Level {cert.level}
                   </span>
-                  <span className="text-[10px] font-[family-name:var(--font-mono)] text-slate-400 dark:text-slate-500 tracking-wider">
+                  <span className="text-xs font-[family-name:var(--font-mono)] text-slate-500 dark:text-slate-400 tracking-wider">
                     {cert.certNo}
                   </span>
                 </div>
@@ -222,10 +222,10 @@ export default function CertificationsSection() {
 
                 {/* Date + View hint */}
                 <div className="mt-5 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
-                  <span className="text-[10px] font-bold font-[family-name:var(--font-mono)] text-slate-400 dark:text-slate-500 tracking-widest uppercase">
+                  <span className="text-xs font-bold font-[family-name:var(--font-mono)] text-slate-500 dark:text-slate-400 tracking-widest uppercase">
                     {cert.date}
                   </span>
-                  <span className="text-[10px] font-bold font-[family-name:var(--font-mono)] text-blue-500 dark:text-blue-400 tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs font-bold font-[family-name:var(--font-mono)] text-blue-500 dark:text-blue-400 tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity">
                     View Certificate ↗
                   </span>
                 </div>

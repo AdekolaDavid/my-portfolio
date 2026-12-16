@@ -10,11 +10,11 @@ export default function SystemAccessBadge() {
     <div className="w-full flex flex-col items-center gap-6 mt-12 mb-8 relative z-10">
       
       {/* The main plastic badge body */}
-      <div className="w-full max-w-[340px] aspect-[1/1.4] border-4 border-black dark:border-white bg-white dark:bg-[#0f0f0f] shadow-[12px_12px_0px_#000] dark:shadow-[12px_12px_0px_#2563eb] p-6 relative overflow-hidden transition-[background-color,border-color,box-shadow] duration-500">
+      <div className="w-full max-w-[340px] min-h-[476px] pb-8 border-4 border-black dark:border-white bg-white dark:bg-[#0f0f0f] shadow-[12px_12px_0px_#000] dark:shadow-[12px_12px_0px_#2563eb] p-6 relative overflow-hidden transition-[background-color,border-color,box-shadow] duration-500">
         
         {/* Terminal Header Bar */}
         <div className="absolute top-0 left-0 w-full px-4 py-1.5 bg-black/5 dark:bg-white/5 border-b-2 border-black dark:border-white/30 flex items-center justify-between z-20 transition-colors">
-          <span className="font-[family-name:var(--font-mono)] font-bold text-[9px] text-slate-700 dark:text-slate-400">ID_VALIDATE.SH</span>
+          <span className="font-[family-name:var(--font-mono)] font-bold text-xs text-slate-700 dark:text-slate-400">ID_VALIDATE.SH</span>
           <div className="w-2.5 h-2.5 border-2 border-black dark:border-white rounded-full bg-blue-500"></div>
         </div>
 
@@ -30,7 +30,7 @@ export default function SystemAccessBadge() {
               {/* LIGHT THEME GIF (Visible by default, hidden in dark mode) */}
               <Image 
                 src={moshedLight}
-                alt="Adekola David Profile Glitch Light"
+                alt=""
                 className="object-cover w-full h-full block dark:hidden" 
                 unoptimized
               />
@@ -38,7 +38,7 @@ export default function SystemAccessBadge() {
               {/* DARK THEME GIF (Hidden by default, visible in dark mode) */}
               <Image 
                 src={moshedDark}
-                alt="Adekola David Profile Glitch Dark"
+                alt=""
                 className="object-cover w-full h-full hidden dark:block" 
                 unoptimized
               />
@@ -70,14 +70,14 @@ export default function SystemAccessBadge() {
               RESOLVING COMPLEX WORKFLOWS
             </p>
             
-            <div className="space-y-0.5 pt-2 text-[10px] font-bold font-[family-name:var(--font-mono)] text-black dark:text-slate-400 uppercase tracking-widest transition-colors">
+            <div className="space-y-0.5 pt-2 text-xs font-bold font-[family-name:var(--font-mono)] text-black dark:text-slate-400 uppercase tracking-widest transition-colors">
               <p>Clearance Level: 5</p>
               <p> Ops & Design Dev</p>
             </div>
           </div>
 
           {/* Barcode Accent */}
-          <div className="absolute bottom-1 -left-2 scale-y-150 text-slate-300 dark:text-slate-800 font-[family-name:var(--font-mono)] text-[9px] tracking-tight transition-colors z-0">
+          <div className="absolute bottom-1 -left-2 scale-y-150 text-slate-300 dark:text-slate-800 font-[family-name:var(--font-mono)] text-xs tracking-tight transition-colors z-0">
             |||| || | |||| ||||| || | ||| ||
           </div>
 

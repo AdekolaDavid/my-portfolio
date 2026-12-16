@@ -26,11 +26,11 @@ export default function ContactSection() {
       </div>
       
       <div className="mt-24 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 transition-colors">
-        <div className="text-[10px] tracking-widest text-slate-400 uppercase font-bold font-[family-name:var(--font-mono)] flex items-center gap-2">
+        <div className="text-xs tracking-widest text-slate-500 dark:text-slate-400 uppercase font-bold font-[family-name:var(--font-mono)] flex items-center gap-2">
           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-          David Adekola · {new Date().getFullYear()}
+          Adekola David · {new Date().getFullYear()}
         </div>
-        <div className="text-[10px] tracking-widest text-slate-400 uppercase font-bold font-[family-name:var(--font-mono)]">
+        <div className="text-xs tracking-widest text-slate-500 dark:text-slate-400 uppercase font-bold font-[family-name:var(--font-mono)]">
           Built with Next.js & Tailwind
         </div>
       </div>

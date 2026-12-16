@@ -14,7 +14,7 @@ export default function GlassCard({ title, description, techStack, delay = 0, im
       <div className="w-full px-4 py-2 bg-black/5 dark:bg-white/5 border-b-2 border-black dark:border-white/30 flex items-center justify-between transition-colors">
          <div className="flex items-center gap-2">
            <div className="w-3 h-3 border-2 border-black dark:border-white/30 bg-white dark:bg-transparent rounded-full"></div>
-           <span className="font-[family-name:var(--font-mono)] font-bold text-[10px] text-black dark:text-slate-400 uppercase tracking-widest">
+           <span className="font-[family-name:var(--font-mono)] font-bold text-xs text-black dark:text-slate-400 uppercase tracking-widest">
              ~/projects/{title.toLowerCase().replace(" ", "_")}
            </span>
          </div>
@@ -38,7 +38,7 @@ export default function GlassCard({ title, description, techStack, delay = 0, im
         
         <div className="flex flex-wrap gap-2 mt-auto">
           {techStack.map((tech: string) => (
-            <span key={tech} className="px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-black dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 border-2 border-black dark:border-blue-500 font-[family-name:var(--font-mono)] shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#2563eb] transition-[background-color,border-color,box-shadow] duration-300">
+            <span key={tech} className="px-2 py-1 text-xs font-bold uppercase tracking-widest text-black dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 border-2 border-black dark:border-blue-500 font-[family-name:var(--font-mono)] shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#2563eb] transition-[background-color,border-color,box-shadow] duration-300">
               {tech}
             </span>
           ))}

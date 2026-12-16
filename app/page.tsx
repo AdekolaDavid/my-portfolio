@@ -65,7 +65,7 @@ export default function Home() {
           {/* LEFT WIDGET: Tech Matrix */}
           <div className="md:col-span-8 border-2 border-black dark:border-white/30 bg-white dark:bg-[#0a0a0a] shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#2563eb] p-6 transition-[background-color,border-color,box-shadow] duration-500 flex flex-col relative overflow-hidden">
             <div className="mb-4">
-              <span className="font-[family-name:var(--font-mono)] font-bold text-[10px] text-black dark:text-slate-400 uppercase tracking-widest">Tech Stack</span>
+              <span className="font-[family-name:var(--font-mono)] font-bold text-xs text-black dark:text-slate-400 uppercase tracking-widest">Tech Stack</span>
             </div>
             <TechStackGrid />
           </div>
@@ -73,17 +73,17 @@ export default function Home() {
           {/* RIGHT WIDGETS: Location & Focus */}
           <div className="md:col-span-4 flex flex-col gap-6">
             <div className="flex-1 border-2 border-black dark:border-white/30 bg-white dark:bg-[#0a0a0a] shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#2563eb] p-6 transition-[background-color,border-color,box-shadow] duration-500 flex flex-col justify-between min-h-[120px]">
-              <span className="font-[family-name:var(--font-mono)] font-bold text-[10px] text-black dark:text-slate-400 uppercase tracking-widest">Location</span>
+              <span className="font-[family-name:var(--font-mono)] font-bold text-xs text-black dark:text-slate-400 uppercase tracking-widest">Location</span>
               <div className="mt-2">
                 <h4 className="text-xl font-black text-black dark:text-white transition-colors">Lagos, Nigeria</h4>
-                <div className="text-[10px] font-[family-name:var(--font-mono)] font-bold text-blue-700 dark:text-blue-400 mt-2 flex items-center gap-2">
+                <div className="text-xs font-[family-name:var(--font-mono)] font-bold text-blue-700 dark:text-blue-400 mt-2 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" /> WAT (UTC+1)
                 </div>
               </div>
             </div>
 
             <div className="flex-1 border-2 border-black dark:border-white/30 bg-blue-600 dark:bg-blue-900 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#2563eb] p-6 transition-[background-color,border-color,box-shadow] duration-500 flex flex-col justify-between min-h-[120px] text-white">
-              <span className="font-[family-name:var(--font-mono)] font-bold text-[10px] text-blue-200 uppercase tracking-widest">Currently Building</span>
+              <span className="font-[family-name:var(--font-mono)] font-bold text-xs text-blue-200 uppercase tracking-widest">Currently Building</span>
               <div className="mt-2">
                 <h4 className="text-xl font-black text-white">Internal Tools</h4>
                 <p className="text-xs font-[family-name:var(--font-mono)] font-bold text-blue-200 mt-1">Ticketing · Inventory · Workflows</p>
@@ -116,7 +116,7 @@ export default function Home() {
 
       {/* --- STATEMENT --- */}
       <div className="max-w-3xl mx-auto px-6 py-28 md:py-36 text-center">
-        <p className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.3em] text-blue-600 dark:text-blue-500 uppercase mb-6">
+        <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.3em] text-blue-600 dark:text-blue-500 uppercase mb-6">
           // beyond the shipped stuff
         </p>
         <p className="text-2xl md:text-4xl font-medium leading-snug tracking-tight text-slate-800 dark:text-slate-200">

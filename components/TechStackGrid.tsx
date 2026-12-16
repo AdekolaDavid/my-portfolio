@@ -42,7 +42,7 @@ function Chip({ tech }: { tech: Tech }) {
   return (
     <div className="flex items-center gap-2 px-4 py-2.5 border-2 border-black dark:border-white/30 bg-white dark:bg-[#0a0a0a] shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#2563eb] shrink-0">
       <div className="text-black dark:text-slate-400">{tech.icon}</div>
-      <span className="font-[family-name:var(--font-mono)] font-bold text-[10px] uppercase tracking-widest text-black dark:text-slate-300 whitespace-nowrap">
+      <span className="font-[family-name:var(--font-mono)] font-bold text-xs uppercase tracking-widest text-black dark:text-slate-300 whitespace-nowrap">
         {tech.name}
       </span>
     </div>
