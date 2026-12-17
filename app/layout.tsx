@@ -67,8 +67,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#050505",
+  colorScheme: "light dark",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -77,10 +77,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // "dark" is hardcoded here as the initial class; CurtainThemeToggle flips it client-side.
-    <html lang="en" className="scroll-smooth dark">
+    // Light is the default; CurtainThemeToggle adds the "dark" class client-side.
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${spaceMono.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} antialiased bg-[#050505]`}
+        className={`${spaceMono.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} antialiased bg-white dark:bg-[#050505]`}
       >
         {children}
       </body>

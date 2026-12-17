@@ -5,7 +5,7 @@ const experiences = [
   {
     role: "Operations Specialist & Developer",
     company: "Trucksoft",
-    date: "2023 — Present",
+    date: "2025 — Present",
     description:
       "Built internal tools that replaced scattered WhatsApp-based workflows — a ticketing system with real-time updates and admin controls (Company Tickets), and a full inventory and maintenance tracker for SIM cards, tracking devices, and fleet jobs (StockR). Also handle IT support across the company.",
   },

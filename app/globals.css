@@ -7,9 +7,14 @@
 }
 
 body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark body {
   background-color: #050505;
   color: white;
-  font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
 .bg-grid-pattern {

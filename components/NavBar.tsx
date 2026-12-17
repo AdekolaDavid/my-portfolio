@@ -50,7 +50,7 @@ export default function NavBar() {
 
         <div className="flex items-center gap-4">
           <div className="relative z-[99999]">
-            <ThemeToggle variant="icon" defaultTheme="dark" duration={700} buttonSize={36} />
+            <ThemeToggle variant="icon" defaultTheme="light" duration={700} buttonSize={36} />
           </div>
 
           {/* Mobile Menu Toggle */}
