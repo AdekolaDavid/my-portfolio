@@ -62,7 +62,7 @@ export const projects: Project[] = [
     },
     tags: ["Flutter", "Riverpod", "ML Kit"],
     layout: "tall",
-    codeUrl: "https://github.com/AdekolaDavid/SimTrackr",
+    codeUrl: "https://github.com/AdekolaDavid/sim-tracker",
   },
   {
     id: "funmisax",
